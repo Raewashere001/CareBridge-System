@@ -118,7 +118,7 @@ Test Case            | Input |          Expected Output        |        Actual O
 
 Invalid Patient Menu Choice  |   6   | Enter a number between 1 and 5  | Enter a number between 1 and 5  | Pass   |
 
-Invalid numeric reading  |   2   | Enter a temperature between 25 and 45  | EEnter a temperature between 25 and 45  | Pass   |
+Invalid numeric reading  |   2   | Enter a temperature between 25 and 45  | Enter a temperature between 25 and 45  | Pass   |
 
 Invalid age |   -2   | Please enter a number between 0 and 120  |Please enter a number between 0 and 120 | Pass   |
 
@@ -130,6 +130,7 @@ Invalid Doctor Menu Choice  |   0   | Enter a number between 1 and 6  |Enter a n
 
 
 ## AI Assistance Disclosure
+<img width="897" height="787" alt="image" src="https://github.com/user-attachments/assets/d924ed31-7de5-44fb-8ac7-3578daaf5367" />
 
 
 ## Member Contribution Report
