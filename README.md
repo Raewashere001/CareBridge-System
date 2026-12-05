@@ -1,10 +1,16 @@
 # Final Programming Project
 The University of Technology Jamaica 
+
 Contemporary Programming  (CNS1001) 
+
 Final Programming Project (Project 2)
+
 Faculty: Faculty of Engineering, Networking and Computing 
+
 School of Computing and Information Technology (SCIT)
+
 Lecturer: Mr. Wayne Thompson
+
 Date: December 4, 2026
 
 ## Project Title: The CareBridge System
