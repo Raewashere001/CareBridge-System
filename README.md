@@ -1,4 +1,4 @@
-# Final Programming Project
+# Contemporary Programming Project
 The University of Technology Jamaica 
 
 Contemporary Programming  (CNS1001) 
