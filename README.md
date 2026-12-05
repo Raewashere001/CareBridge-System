@@ -64,6 +64,53 @@ Python version: 3 (I think)
 
 ## Sample Inputs and Outputs
 
+1. Patient Registration
+   
+*First Name: Bob
+
+*Last Name: Marley
+
+*Monitoring Type: Remote
+
+*Age: 30
+
+*Gender: Male
+
+*Height: 187
+
+Expected Output:
+Patient registered seuccessfully
+Your CareBridge ID is: P001
+
+2. Doctor Registration
+
+*First Name: Diana
+
+*Last Name: Spencer
+
+*Specialty: Cardiology
+
+Expected Output: 
+Doctor Registered successfully 
+Your CareBridge ID is D001
+
+3. Invalid Patient Info
+
+* First Name: Bob
+* Last Name: Manly
+* CareBridge ID: P001
+
+Expected Output: User not found. Please check your details
+
+
+# Patient Registration
+
+# Doctor Registration
+
+# Vital Sign alert
+
+# Invalid Input
+
 ## Manual Testing and Validation
 
 Test Case | Input | Expected Output | Actual Output | Results|
