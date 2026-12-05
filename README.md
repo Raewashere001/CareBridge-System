@@ -54,8 +54,8 @@ Global Variables: Maintain he next patient and Doctor ID numbers while the progr
 
 ## How to Run the Program
 
-1. Install Python and open the project in your python editor (like pycharm)
-2. Save the Source Code as 'CNS1001_Project2_CareBridge_project.py
+1. Install Python 3 and open the project in your python editor (like pycharm)
+2. Save the Source Code as 'CNS1001_Project2_Group9_project.py'
 4. Select an option from the Welcome Menu
 5. Register as a Patient or a Doctor
 6. Follow the Prompt to enter their information and test the avialable functions
