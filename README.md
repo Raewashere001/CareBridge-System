@@ -31,13 +31,21 @@ Everyone on earth is affected by healthcare. Whether it be related to getting ac
 
 The persistent gaps in patient monitoring does more than just strain a hospital's workflow—they can put lives at risk. Addressing them requires moving beyond incremental tweaks and reimagining how technology supports both the bedside and the nursing station, setting the stage for our solution. Our solution must simultaneously safeguard the patient and lighten the cognitive load on healthcare staff. With that in mind, our solution is a patient monitoring web and mobile platform. It is a modular, device-agnostic, health system that helps to combat the concerns and issues within patient monitoring, especially remote patient monitoring as in-hospital patients would have nurses and other healthcare workers who could more easily spot when a patient’s reading is in the ‘red zone’. Our solution acts as a central hub that supports patient monitoring. Routine Data (Non-Urgent) which is data that is collected regularly as part of the day-to-day operations (such as a patient's weight, blood pressure, or heart rate readings) would be manually entered and then saved on the system. A doctor could then review these readings and decide if the patient is fine or should urgently schedule a visit or go to their nearest hospital/healthcare clinic. for Urgent Data such as if a reading crosses a safe threshold (for example, dangerously high blood pressure), the system would flag the reading as urgent and send an alert (message) to the patient and the healthcare provider's web dashboard and mobile app so they can intervene promptly.
 
+## Programming Concepts Used
+
 ## How to Run the Program
+
+## Sample Inputs and Outputs
+
+## Manual Testing and Validation
+
+Test Case | Input | Expected Output | Actual Output | Results|
 
 ## Declaration of Authorship
 
 ## AI Assistance Disclosure
 
-## Contribution Report
+## Member Contribution Report
 
 ### References
 
