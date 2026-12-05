@@ -1,211 +1,354 @@
-patient = {}
 
-def addPatient():
-  print("================")
-  print("Adding Patient")
-  print("================")
+# CareBridge Patient Monitoring System
 
-  try:
-    patient_Id = int(input("Enter Patient ID: "))
-    if (patient_Id <= 0 or patient_Id in patient):
-      print("Invalid or duplicate Patient ID.")
-      return
-      
-    monitoring_Type = int(input("Enter Patient Monitoring Type (1) - Remote || (2) - In-Hospital: "))
-    if ((monitoring_Type != 1) and (monitoring_Type != 2)):
-      print("Monitoring type must be 1 or 2.")
-      return
-      
-    patient_Name = input("Enter Patient Name: ")
-    
-    patient_Age = int(input("Enter Patient Age: "))
-    if (patient_Age <= 0):
-      print("Invalid age entered.")
-      return
-      
-    patient_Gender = input("Enter Patient Gender: ")
-    
-    patient_height = int(input("Enter Patient Height(cm): "))
-    if (patient_height <= 0):
-      print("Invalid height entered.")
-      return
-    
-    temperature = float(input("Enter temperature(°C): "))
-    heart_rate = int(input("Enter heart rate: "))
-    systolic_bp = int(input( "Enter systolic blood pressure: "))
-    diastolic_bp = int (input("Enter diastolic blood pressure: "))
-    respiratory_rate = int (input("Enter respiratory rate: "))
+users = {}
+readings = []
 
-    if (temperature <= 0 or heart_rate <= 0 or systolic_bp <= 0 or diastolic_bp <= 0 or respiratory_rate <= 0):
-      print("All vital signs must be greater than 0.")
-      return
-      
-  except ValueError:
-    print("Invaild Values. Ensure to enter number values for ID, Monitoring Type, Temp., Heart Rate, Systolic BP, Diastolic BP and Respiratory Rate")
+next_patient_id = 1
+next_doctor_id = 1
 
-  patient[patient_Id] = {
-    "monitoring_Type": monitoring_Type,
-    "patient_Name": patient_Name,
-    "patient_Age": patient_Age,
-    "patient_Gender": patient_Gender,
-    "patient_Height": patient_height,
-    "temperature": temperature,
-    "heart_rate": heart_rate,
-    "systolic_bp": systolic_bp,
-    "diastolic_bp": diastolic_bp,
-    "respiratory_rate": respiratory_rate,
-  }
-  
-  print(f"Added patient {patient_Id}.")
+VITAL_RATES = {
+    "heart_rate": (60, 100),
+    "temperature": (36.0, 37.5),
+    "respiratory_rate": (12, 20)
+}
 
-def updatePatient():
-    print("================")
-    print("Update Patient")
-    print("================")
+def get_text(prompt):
+    while True:
+        value = input(prompt).strip()
+        if value:
+            return value
+        print("Input cannot be empty.")
 
-    patient_Id = int(input("Enter patient ID to update: "))
-    record = patient.get(patient_Id)
 
-    if record is None:
-        print("Patient ID does not Exist.")
-        return
+def get_number(prompt, minimum, maximum):
+    while True:
+        try:
+            value = int(input(prompt))
+            if minimum <= value <= maximum:
+                return value
+            print("Enter a number between", minimum, "and", maximum)
+        except ValueError:
+            print("Please enter a valid whole number.")
 
-    print(f"Updating {patient_Id} ({record['patient_Name']}).")
 
-    record["monitoring_Type"] = int(input("Enter Patient Monitoring Type (1) - Remote || (2) - In-Hospital: "))
-    if ((record["monitoring_Type"] != 1) and (record["monitoring_Type"] != 2)):
-      print("Monitoring type must be 1 or 2.")
-      return
-    
-    record["patient_Name"] = input("Enter Patient Name: ")
-  
-    record["patient_Age"] = int(input("Enter Patient Age: "))
-    if (record["patient_Age"] <= 0):
-      print("Invalid age entered.")
-      return
-    
-    record["patient_Gender"] = input("Enter Patient Gender: ")
-  
-    record["patient_Height"] = int(input("Enter Patient Height(cm): "))
-    if (record["patient_Height"] <= 0):
-      print("Invalid height entered.")
-      return
-    
-    record["temperature"] = float(input("Enter temperature(°C): "))
-    record["heart_rate"] = int(input("Enter heart rate: "))
-    record["systolic_bp"] = int(input("Enter systolic blood pressure: "))
-    record["diastolic_bp"] = int(input("Enter diastolic blood pressure: "))
-    record["respiratory_rate"] = int(input("Enter respiratory rate: "))
+def get_temperature():
+    while True:
+        try:
+            value = float(input("Temperature in Celsius: "))
+            if 25 <= value <= 45:
+                return value
+            print("Enter a temperature between 25 and 45.")
+        except ValueError:
+            print("Please enter a valid number.")
 
-    if (record["temperature"] <= 0 or record["heart_rate"] <= 0 or record["systolic_bp"] <= 0 or record["diastolic_bp"] <= 0 or record["respiratory_rate"] <= 0):
-      print("All vital signs must be greater than 0.")
-      return
+# Where the user signs up for the first time on the CareBridge system
 
-    print("Patient record updated.")
+def register_user():
+    global next_patient_id, next_doctor_id
 
-def displayPatients():
-  print("====================")
-  print("Displaying Patients")
-  print("====================")
+    print("\n1. Register Patient")
+    print("2. Register Doctor")
+    choice = get_number("Choose account type: ", 1, 2)
 
-  if not patient:
-    print("No patient records found.")
-    return
-    
-  for patient_Id, record in patient.items():
-    if(record["monitoring_Type"] == 1):
-      mode = "Remote"
-      
-    if(record["monitoring_Type"] == 2):
-      mode = "In-Hospital"
+    first_name = get_text("First name: ")
+    last_name = get_text("Last name: ")
 
-    print(f"ID: {patient_Id}")
-    print(f"Name: {record['patient_Name']}")
-    print(f"Age: {record['patient_Age']}")
-    print(f"Gender: {record['patient_Gender']}")
-    print(f"Height: {record['patient_Height']}cm")
-    print(f"Monitoring Type: {mode}")
-    print(f"Temp: {record['temperature']}°C")
-    print(f"Heat Rate: {record['heart_rate']}")
-    print(f"Blood Pressure: {record['systolic_bp']}/{record['diastolic_bp']}")
-    print(f"Respritatory: {record['respiratory_rate']}")
+    if choice == 1:
+        user_id = "P" + str(next_patient_id).zfill(3)
+        next_patient_id += 1
 
-def searchPatient():
-  searchId = int(input("Enter patient ID: "))
-  matches = []
-  
-  for patient_Id, record in patient.items():
-        if (searchId == patient_Id):
-            matches.append((patient_Id, record))
-          
-  if not matches:
-    print("No matching patient found.")
-    return
+        print("\nChoose Patient Monitoring Type")
+        print("1. Remote Patient")
+        print("2. In-Hospital Patient")
 
-  for patient_Id, record in matches:
-    if(record["monitoring_Type"] == 1):
-      mode = "Remote"
-      
-    if(record["monitoring_Type"] == 2):
-      mode = "In-Hospital"
+        monitoring_choice = get_number("Choose an option: ", 1, 2)
 
-    print(f"ID: {patient_Id}")
-    print(f"Name: {record['patient_Name']}")
-    print(f"Age: {record['patient_Age']}")
-    print(f"Gender: {record['patient_Gender']}")
-    print(f"Height: {record['patient_Height']}cm")
-    print(f"Monitoring Type: {mode}")
-    print(f"Temp: {record['temperature']}°C")
-    print(f"Heat Rate: {record['heart_rate']}")
-    print(f"Blood Pressure: {record['systolic_bp']}/{record['diastolic_bp']}")
-    print(f"Respritatory: {record['respiratory_rate']}")
+        if monitoring_choice == 1:
+            monitoring_type = "Remote"
+        else:
+            monitoring_type = "In-Hospital"
 
-def removePatient():
-    print("=================")
-    print("Removing Patient")
-    print("=================")
-  
-    patient_Id = int(input("Enter patient ID to Remove: "))
-    record = patient.get(patient_Id)
+        users[user_id] = {
+            "first_name": first_name,
+            "last_name": last_name,
+            "role": "patient",
+            "age": get_number("Age: ", 0, 120),
+            "gender": get_text("Gender: "),
+            "height": get_number("Height in cm: ", 30, 250),
+            "monitoring_type": monitoring_type
+        }
 
-    if record is None:
-        print("Patient ID does not Exist.")
-        return
+        print("Patient registered successfully.")
 
-    del patient[patient_Id]
-    print("Patient record deleted.")
+    else:
+        user_id = "D" + str(next_doctor_id).zfill(3)
+        next_doctor_id += 1
+
+        users[user_id] = {
+            "first_name": first_name,
+            "last_name": last_name,
+            "role": "doctor",
+            "speciality": get_text("Doctor's speciality: ")
+        }
+
+        print("Doctor registered successfully.")
+
+    print("Your CareBridge ID is:", user_id)
+
+# Where the user logs into the CareBridge system
+
+def login_user():
+    name = get_text("First name: ").lower()
+    surname = get_text("Last name: ").lower()
+    user_id = get_text("CareBridge ID: ").upper()
+
+    user = users.get(user_id)
+
+    if (user and user["first_name"].lower() == name
+            and user["last_name"].lower() == surname):
+
+        if user["role"] == "patient":
+            patient_menu(user_id)
+        else:
+            doctor_menu()
+
+    else:
+        print("User not found. Please check your details.")
+
+
+def display_patient(user_id):
+    patient = users[user_id]
+
+    print("\nPatient ID:", user_id)
+    print("Name:", patient["first_name"], patient["last_name"])
+    print("Age:", patient["age"])
+    print("Gender:", patient["gender"])
+    print("Height:", patient["height"], "cm")
+    print("Monitoring Type:", patient["monitoring_type"])
+
+#Where a patient updates their personal info
+
+def update_patient(user_id):
+    patient = users[user_id]
+
+    print("\n1. Update Age")
+    print("2. Update Gender")
+    print("3. Update Height")
+    print("4. Update Monitoring Type")
+
+    choice = get_number("Choose what to update: ", 1, 4)
+
+    if choice == 1:
+        patient["age"] = get_number("New age: ", 0, 120)
+    elif choice == 2:
+        patient["gender"] = get_text("New gender: ")
+    elif choice == 3:
+        patient["height"] = get_number("New height in cm: ", 30, 250)
+    else:
+        print("1. Remote Patient")
+        print("2. In-Hospital Patient")
+
+        monitoring_choice = get_number("Choose an option: ", 1, 2)
+
+        if monitoring_choice == 1:
+            patient["monitoring_type"] = "Remote"
+        else:
+            patient["monitoring_type"] = "In-Hospital"
+
+    print("Patient information updated.")
+
+
+#Where a doctor or patient can check the patient reading
+
+def check_reading(reading):
+    print("\n--- Vital Sign Reading Check ---")
+
+    alerts = []
+
+    systolic = reading["systolic"]
+    diastolic = reading["diastolic"]
+
+    if systolic >= 180 or diastolic >= 120:
+        alerts.append("Blood pressure is extremely high.")
+    elif systolic >= 140 or diastolic >= 90:
+        alerts.append("Blood pressure is above the vital limit.")
+    elif systolic < 90 or diastolic < 60:
+        alerts.append("Blood pressure is below the vital limit.")
+
+    heart_rate = reading["heart_rate"]
+    low, high = VITAL_RATES["heart_rate"]
+
+    if heart_rate < low or heart_rate > high:
+        alerts.append("Heart rate is outside the vital limit.")
+
+    temperature = reading["temperature"]
+    low, high = VITAL_RATES["temperature"]
+
+    if temperature < low or temperature > high:
+        alerts.append("Temperature is outside the vital limit.")
+
+    breathing = reading["breathing"]
+    low, high = VITAL_RATES["respiratory_rate"]
+
+    if breathing < low or breathing > high:
+        alerts.append("Respiratory rate is outside the vital limit.")
+
+    if alerts:
+        for alert in alerts:
+            print("VITAL SIGN ALERT:", alert)
+        print("The reading requires appropriate human review.")
+    else:
+        print("No vital sign alerts were triggered.")
+
+
+# Where a patient add the vital sign reading
+
+def add_reading(user_id):
+    print("\nEnter the patient's vital-sign readings.")
+
+    temperature = get_temperature()
+    heart_rate = get_number("Heart rate (bpm): ", 20, 250)
+    systolic = get_number("Systolic blood pressure: ", 40, 300)
+    diastolic = get_number("Diastolic blood pressure: ", 20, 200)
+
+    while systolic <= diastolic:
+        print("Systolic pressure must be greater than diastolic pressure.")
+        systolic = get_number("Systolic blood pressure: ", 40, 300)
+        diastolic = get_number("Diastolic blood pressure: ", 20, 200)
+
+    breathing = get_number("Respiratory rate: ", 5, 80)
+
+    reading = {
+        "patient_id": user_id,
+        "temperature": temperature,
+        "heart_rate": heart_rate,
+        "systolic": systolic,
+        "diastolic": diastolic,
+        "breathing": breathing
+    }
+
+    readings.append(reading)
+
+    print("Reading saved for this session.")
+    check_reading(reading)
+
+# Where the doctor and patient can review the patients reading
+def view_readings(patient_id):
+    found = False
+
+    for number, reading in enumerate(readings, start=1):
+        if reading["patient_id"] == patient_id:
+            found = True
+            print("\nReading", number)
+            print("Temperature:", reading["temperature"], "C")
+            print("Heart rate:", reading["heart_rate"], "bpm")
+            print("Blood pressure:",
+                  reading["systolic"], "/", reading["diastolic"])
+            print("Respiratory rate:", reading["breathing"])
+
+    if not found:
+        print("No readings have been recorded for this patient.")
+
+#Menu displayed to patients
+
+def patient_menu(user_id):
+    while True:
+        print("\n--- Patient Menu ---")
+        print("1. View My Information")
+        print("2. Update My Information")
+        print("3. Add Vital-Sign Reading")
+        print("4. View My Readings")
+        print("5. Log Out")
+
+        choice = get_number("Choose an option: ", 1, 5)
+
+        if choice == 1:
+            display_patient(user_id)
+        elif choice == 2:
+            update_patient(user_id)
+        elif choice == 3:
+            add_reading(user_id)
+        elif choice == 4:
+            view_readings(user_id)
+        else:
+            break
+
+#Menu displayed to the doctors
+
+def doctor_menu():
+    while True:
+        print("\n--- Doctor Menu ---")
+        print("1. Display All Patients")
+        print("2. Search for Patient")
+        print("3. View Patient Readings")
+        print("4. Update Patient Information")
+        print("5. Remove Patient")
+        print("6. Log Out")
+
+        choice = get_number("Choose an option: ", 1, 6)
+
+        patient_ids = [
+            user_id for user_id in users
+            if users[user_id]["role"] == "patient"
+        ]
+
+        if choice == 1:
+            if not patient_ids:
+                print("No patients registered.")
+            else:
+                for user_id in patient_ids:
+                    display_patient(user_id)
+
+        elif choice in (2, 3, 4, 5):
+            user_id = get_text("Enter patient ID: ").upper()
+
+            if user_id not in patient_ids:
+                print("Patient not found.")
+            elif choice == 2:
+                display_patient(user_id)
+            elif choice == 3:
+                view_readings(user_id)
+            elif choice == 4:
+                update_patient(user_id)
+            else:
+                confirm = get_text(
+                    "Remove this patient? (yes/no): "
+                ).lower()
+
+                if confirm == "yes":
+                    del users[user_id]
+                    readings[:] = [
+                        reading for reading in readings
+                        if reading["patient_id"] != user_id
+                    ]
+                    print("Patient removed.")
+                else:
+                    print("Removal cancelled.")
+
+        else:
+            break
+
+#Menu upon using the system
 
 def main():
+    while True:
+        print("\n===== Welcome to CareBridge =====")
+        print("1. New User")
+        print("2. Returning User")
+        print("3. Exit")
 
-    choice = 0
-  
-    while (choice != 6):
-        print("\n==================================")
-        print("CareBridge Patient Monitoring Menu")
-        print("====================================")
-        print("1. Add Patient")
-        print("2. Update Patient")
-        print("3. Display All Patients")
-        print("4. Search Patient by ID")
-        print("5. Remove Patient")
-        print("6. Exit")
+        choice = get_number("Choose an option: ", 1, 3)
 
-        choice = int(input("Enter your choice (1-6): "))
-
-        if (choice == 1):
-            addPatient()
-        elif (choice == 2):
-            updatePatient()
-        elif (choice == 3):
-            displayPatients()
-        elif (choice == 4):
-            searchPatient()
-        elif (choice == 5):
-            removePatient()
-        elif (choice == 6):
-            print("Exiting program. Goodbye!")
-            break
+        if choice == 1:
+            register_user()
+        elif choice == 2:
+            login_user()
         else:
-            print("Invalid choice. Please enter a number from 1 to 6.")
+            print("Thank you for using CareBridge.")
+            break
 
-main()
+
+if __name__ == "__main__":
+    main()
+
