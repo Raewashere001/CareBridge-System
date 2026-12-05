@@ -2,18 +2,44 @@
 The University of Technology Jamaica 
 Contemporary Programming  (CNS1001) 
 Final Programming Project (Project 2)
- 
- 
-                    Students: Raeann Reynolds, Demario Leslie, Stephan O Atkinson, Leighton Laidlaw
 
-                         Faculty: Faculty of Engineering, Networking and Computing 
+ Students: Raeann Reynolds, Demario Leslie, Stephan O Atkinson, Leighton Laidlaw
 
-                           School of Computing and Information Technology (SCIT)
+ Faculty: Faculty of Engineering, Networking and Computing 
 
-                                 ID# 2501909, 2610121, 2609467, 2602950
+ School of Computing and Information Technology (SCIT)
 
-                                    Lecturer: Mr. Wayne Thompson
+ ID# 2501909, 2610121, 2609467, 2602950
 
-                                       Date: December 4, 2026
+ Lecturer: Mr. Wayne Thompson
 
-This is for my Graded Group  Assignment (2) for Contemporary Programming
+ Date: December 4, 2026
+
+# Project Description
+
+###Problem Definition 
+
+Everyone on earth is affected by healthcare. Whether it be related to getting access to it, the quality of it and/or the cost of it. Though unsurprisingly, certain groups (arguably) experience a more heightened impact or severe disparities. Some of these groups include Uninsured and Low-income individuals, Racial and Ethnic Minorities, Rural and Geographically Isolated Populations, Older Adults and People with Disabilities, etc (Kaiser Family Foundation, 2026). Within Jamaica, almost the entire population is affected by the public and private healthcare systems. The Uninsured Majority, which is over 70 percent of Jamaicans, do not have insurance and have to rely on public hospitals. More times than less, these hospitals do not have enough equipment to meet the demands of its citizens. According to Crider (2023), “Many Jamaicans do not have insurance due to inflated premiums rendering insurance inaccessible. Even those who have it are discouraged from exceeding the lifetime maximum benefit. As a result, the poor insurance or lack thereof, many reserve medical attention for emergencies”. Apart from the uninsured majority of Jamaicans, citizens with Non-Communicable Diseases (NCDS), The Elderly and Infirm, Persons living with Disabilities and Rural and Disaster Affected Communities are also affected by the Healthcare system within Jamaica. Of course, Health-care workers are also affected in several ways. Severe workforce shortages, burn-out, heavy workloads, and high rates of out-migration are several issues that directly affect medical professionals within the Jamaica health-care system (Embassy of Jamaica, 2025). That is where patient monitoring comes in. Patient monitoring is a cornerstone of modern healthcare, enabling the continuous assessment of critical physiological parameters. Whether in hospitals, outpatient clinics, or home care, patient monitoring provides real-time data that helps medical professionals make informed decisions and ensure patient safety. Patient monitoring works as a solution/ provides Enhanced Patient Safety, Better Treatment Decisions, Early Detection of Non-Communicable Disease, Resource Optimization, etc. Unfortunately, there exists gaps and issues within Patient Monitoring. Some of these gaps include alarm fatigue and non- actionable alerts, as according to Lewandoska, Miklas,Wujtewicz (2026), “Up to 80–99% of hospital monitor alarms are non-actionable (does not require clinical intervention) or false which can result in health-care workers getting sensory overload and other aggravating issues”. Another gap, hardware degradation,  poses an issue as mechanical, placement of, and environmental errors frequently degrade device/machine monitoring quality.
+
+###Problem Solution Proposal
+
+The persistent gaps in patient monitoring does more than just strain a hospital's workflow—they can put lives at risk. Addressing them requires moving beyond incremental tweaks and reimagining how technology supports both the bedside and the nursing station, setting the stage for our solution. Our solution must simultaneously safeguard the patient and lighten the cognitive load on healthcare staff. With that in mind, our solution is a patient monitoring web and mobile platform. It is a modular, device-agnostic, health system that helps to combat the concerns and issues within patient monitoring, especially remote patient monitoring as in-hospital patients would have nurses and other healthcare workers who could more easily spot when a patient’s reading is in the ‘red zone’. Our solution acts as a central hub that supports patient monitoring. Routine Data (Non-Urgent) which is data that is collected regularly as part of the day-to-day operations (such as a patient's weight, blood pressure, or heart rate readings) would be automatically saved into the patient’s Electronic Health Record (EHR) file on the web portal. A doctor could then review these readings and decide if the patient is fine or in the ‘yellow zone' (this is when a patient isn’t in critical danger but their readings are not exactly ‘all good’ either)’. However, for Urgent Data (Priority Escalation) such as if a reading crosses a safe threshold (for example, dangerously high blood pressure or sudden fluid weight gain), the system would flag the reading as urgent and send an immediate alert (message) to the healthcare provider's web dashboard and mobile app so they can intervene promptly.
+
+###References
+
+Caroline Crider. June 24, 2026. Access To Quality Health Care In Jamaica. The Borgen Project
+https://borgenproject.org/quality-health-care-in-jamaica/
+
+
+Embassy of Jamaica. October 3, 2025. Minister Tufton Sounds Alarm on Caribbean Healthcare Crisis: Region Faces Critical Shortage of 600,000 Health Professionals by 2030. Jamaica Information Service
+https://jis.gov.jm/minister-tufton-sounds-alarm-on-caribbean-healthcare-crisis-region-faces-critical-shortage-of-600000-health-professionals-by-2030/
+
+
+Kaiser Family Foundation (KKF). October 23, 2026. Americans’ Challenges with Health Care Costs. Kaiser Family Foundation
+https://www.kff.org/health-costs/americans-challenges-with-health-care-costs/
+
+
+Katarzyna Lewandowska, Magdalena Mikłas, Magdalena Wujtewicz,
+Wioletta A. Mȩdrzycka-Dąbrowska. April 2026. Improving alarm management to reduce alarm fatigue in critical care: a mixed-methods study. Intensive and Critical Care Nursing (Science Direct)
+https://www.sciencedirect.com/science/article/pii/S0964339725003167
+
