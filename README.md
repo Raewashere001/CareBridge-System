@@ -2,20 +2,20 @@
 The University of Technology Jamaica 
 Contemporary Programming  (CNS1001) 
 Final Programming Project (Project 2)
+Faculty: Faculty of Engineering, Networking and Computing 
+School of Computing and Information Technology (SCIT)
+Lecturer: Mr. Wayne Thompson
+Date: December 4, 2026
+
+## Project Title: The CareBridge System
+
+## Student Information
 
  Students: Raeann Reynolds, Demario Leslie, Stephan O Atkinson, Leighton Laidlaw
 
- Faculty: Faculty of Engineering, Networking and Computing 
-
- School of Computing and Information Technology (SCIT)
-
  ID# 2501909, 2610121, 2609467, 2602950
 
- Lecturer: Mr. Wayne Thompson
-
- Date: December 4, 2026
-
-# Project Description
+## Problem Statement and Description
 
 ### Problem Definition 
 
@@ -23,7 +23,15 @@ Everyone on earth is affected by healthcare. Whether it be related to getting ac
 
 ### Problem Solution Proposal
 
-The persistent gaps in patient monitoring does more than just strain a hospital's workflow—they can put lives at risk. Addressing them requires moving beyond incremental tweaks and reimagining how technology supports both the bedside and the nursing station, setting the stage for our solution. Our solution must simultaneously safeguard the patient and lighten the cognitive load on healthcare staff. With that in mind, our solution is a patient monitoring web and mobile platform. It is a modular, device-agnostic, health system that helps to combat the concerns and issues within patient monitoring, especially remote patient monitoring as in-hospital patients would have nurses and other healthcare workers who could more easily spot when a patient’s reading is in the ‘red zone’. Our solution acts as a central hub that supports patient monitoring. Routine Data (Non-Urgent) which is data that is collected regularly as part of the day-to-day operations (such as a patient's weight, blood pressure, or heart rate readings) would be automatically saved into the patient’s Electronic Health Record (EHR) file on the web portal. A doctor could then review these readings and decide if the patient is fine or in the ‘yellow zone' (this is when a patient isn’t in critical danger but their readings are not exactly ‘all good’ either)’. However, for Urgent Data (Priority Escalation) such as if a reading crosses a safe threshold (for example, dangerously high blood pressure or sudden fluid weight gain), the system would flag the reading as urgent and send an immediate alert (message) to the healthcare provider's web dashboard and mobile app so they can intervene promptly.
+The persistent gaps in patient monitoring does more than just strain a hospital's workflow—they can put lives at risk. Addressing them requires moving beyond incremental tweaks and reimagining how technology supports both the bedside and the nursing station, setting the stage for our solution. Our solution must simultaneously safeguard the patient and lighten the cognitive load on healthcare staff. With that in mind, our solution is a patient monitoring web and mobile platform. It is a modular, device-agnostic, health system that helps to combat the concerns and issues within patient monitoring, especially remote patient monitoring as in-hospital patients would have nurses and other healthcare workers who could more easily spot when a patient’s reading is in the ‘red zone’. Our solution acts as a central hub that supports patient monitoring. Routine Data (Non-Urgent) which is data that is collected regularly as part of the day-to-day operations (such as a patient's weight, blood pressure, or heart rate readings) would be manually entered and then saved on the system. A doctor could then review these readings and decide if the patient is fine or should urgently schedule a visit or go to their nearest hospital/healthcare clinic. for Urgent Data such as if a reading crosses a safe threshold (for example, dangerously high blood pressure), the system would flag the reading as urgent and send an alert (message) to the patient and the healthcare provider's web dashboard and mobile app so they can intervene promptly.
+
+## How to Run the Program
+
+## Declaration of Authorship
+
+## AI Assistance Disclosure
+
+## Contribution Report
 
 ### References
 
@@ -42,4 +50,6 @@ https://www.kff.org/health-costs/americans-challenges-with-health-care-costs/
 Katarzyna Lewandowska, Magdalena Mikłas, Magdalena Wujtewicz,
 Wioletta A. Mȩdrzycka-Dąbrowska. April 2026. Improving alarm management to reduce alarm fatigue in critical care: a mixed-methods study. Intensive and Critical Care Nursing (Science Direct)
 https://www.sciencedirect.com/science/article/pii/S0964339725003167
+
+
 
