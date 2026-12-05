@@ -152,6 +152,8 @@ Student Confirmation Statement: I confirm that while AI was used for automated d
 ## Declaration of Authorship
 <img width="897" height="787" alt="image" src="https://github.com/user-attachments/assets/d924ed31-7de5-44fb-8ac7-3578daaf5367" />
 
+<img width="1012" height="827" alt="image" src="https://github.com/user-attachments/assets/1b701671-6d80-41a3-8c7e-bd5364e57de4" />
+
 
 ## Member Contribution Report
 
