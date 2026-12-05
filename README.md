@@ -141,12 +141,26 @@ Invalid Doctor Menu Choice  |   0   | Enter a number between 1 and 6  |Enter a n
 
 ## AI Assistance Disclosure
 
+Name and Version of the AI tool : ChatGPT
+
+How did you use this tool? It was used for brainstorming, structuring (Setting up the layout or editing headings for professional scanability.) and Reviewing (Checking grammar, tone, or evaluating my indicators against SMART criteria. )
+
+Provide a Sample Prompt:
+
+Student Confirmation Statement: I confirm that while AI was used for automated document analysis, rapid early draft compilation, or editing, I have personally verified all facts, critically audited the output, and ensured the final text accurately reflects my own understanding and organizational context. 
 
 ## Declaration of Authorship
 <img width="897" height="787" alt="image" src="https://github.com/user-attachments/assets/d924ed31-7de5-44fb-8ac7-3578daaf5367" />
 
 
 ## Member Contribution Report
+
+Group Member     |        Contribution
+
+Raeann Reynolds  |   Wrote parts of the code, implemented the registration and login features, implemented the input validations                      and Wrote the ReadMe and Project Proposal
+
+Leighton Laidlaw |   Wrote Parts of the Code, developed the patient and doctor menus, created the vital-sign monitoring and                           alert functions
+
 
 ### References
 
