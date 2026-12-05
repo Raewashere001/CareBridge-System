@@ -64,19 +64,14 @@ Python version: 3 (I think)
 
 ## Sample Inputs and Outputs
 
-1. Patient Registration
+ 1. Patient Registration
    
-*First Name: Bob
-
-*Last Name: Marley
-
-*Monitoring Type: Remote
-
-*Age: 30
-
-*Gender: Male
-
-*Height: 187
+* First Name: Bob
+* Last Name: Marley
+* Monitoring Type: Remote
+* Age: 30
+* Gender: Male
+* Height: 187
 
 Expected Output:
 Patient registered seuccessfully
@@ -84,11 +79,9 @@ Your CareBridge ID is: P001
 
 2. Doctor Registration
 
-*First Name: Diana
-
-*Last Name: Spencer
-
-*Specialty: Cardiology
+* First Name: Diana
+* Last Name: Spencer
+* Specialty: Cardiology
 
 Expected Output: 
 Doctor Registered successfully 
@@ -102,14 +95,22 @@ Your CareBridge ID is D001
 
 Expected Output: User not found. Please check your details
 
+4. Vital Sign Alert
+   Enter the patient's vital sign readings
 
-# Patient Registration
+* Temperature: 38
+* Heart Rate: 65
+* Systolic Blood Pressure: 119
+* Diastolic Blood Pressure: 70
+* Respiratory Rate: 40
 
-# Doctor Registration
+Reading saved for this session
 
-# Vital Sign alert
+Expected Output: Vital Sign Alert: 
 
-# Invalid Input
+Respiratory rate is outside the vital limit
+The reading require appropriate human review
+
 
 ## Manual Testing and Validation
 
