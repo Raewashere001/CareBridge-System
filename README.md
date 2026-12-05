@@ -76,6 +76,7 @@ Python version: 3 (I think)
 Expected Output:
 Patient registered successfully
 Your CareBridge ID is: P001
+<img width="1910" height="1005" alt="Screenshot 2026-12-04 203537" src="https://github.com/user-attachments/assets/2dc5c708-e7a3-413d-bdce-047f0aa9e838" />
 
 2. Doctor Registration
 
@@ -86,6 +87,7 @@ Your CareBridge ID is: P001
 Expected Output: 
 Doctor Registered successfully 
 Your CareBridge ID is D001
+<img width="1917" height="1011" alt="Screenshot 2026-12-04 203755" src="https://github.com/user-attachments/assets/1dd35863-703f-4697-a339-f5665273a89c" />
 
 3. Invalid Patient Info
 
@@ -94,6 +96,7 @@ Your CareBridge ID is D001
 * CareBridge ID: P001
 
 Expected Output: User not found. Please check your details
+<img width="1917" height="1020" alt="Screenshot 2026-12-04 203955" src="https://github.com/user-attachments/assets/e08a84c8-0479-4ae9-8190-c7ca1d268d7e" />
 
 4. Vital Sign Alert
    Enter the patient's vital sign readings
@@ -110,6 +113,7 @@ Expected Output: Vital Sign Alert:
 
 Respiratory rate is outside the vital limit
 The reading require appropriate human review
+<img width="1917" height="1020" alt="Screenshot 2026-12-04 204320" src="https://github.com/user-attachments/assets/b968ceae-d686-4b05-b35d-1236e26e963f" />
 
 
 ## Manual Testing and Validation
@@ -126,10 +130,19 @@ Invalid Patient ID (from doctor) |   P009   | Patient not found  | Patient not f
 
 Invalid Doctor Menu Choice  |   0   | Enter a number between 1 and 6  |Enter a number between 1 and 6  | Pass   |
 
-## Declaration of Authorship
+<img width="1917" height="1015" alt="Screenshot 2026-12-04 211239" src="https://github.com/user-attachments/assets/56849cf4-d42e-4d04-9db3-6b7554185950" />
+
+<img width="1915" height="1017" alt="Screenshot 2026-12-04 211909" src="https://github.com/user-attachments/assets/b246038c-b06d-4c9e-a2d1-8d313e6677ed" />
+
+<img width="1917" height="1015" alt="Screenshot 2026-12-04 212033" src="https://github.com/user-attachments/assets/7e2cf673-33d8-4430-8cf2-772d573bb51c" />
+
+<img width="1917" height="1017" alt="Screenshot 2026-12-04 212245" src="https://github.com/user-attachments/assets/db3f9022-5d7c-4f52-a7e1-1c9ef96c63b0" />
 
 
 ## AI Assistance Disclosure
+
+
+## Declaration of Authorship
 <img width="897" height="787" alt="image" src="https://github.com/user-attachments/assets/d924ed31-7de5-44fb-8ac7-3578daaf5367" />
 
 
