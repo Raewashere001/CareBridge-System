@@ -74,7 +74,7 @@ Python version: 3 (I think)
 * Height: 187
 
 Expected Output:
-Patient registered seuccessfully
+Patient registered successfully
 Your CareBridge ID is: P001
 
 2. Doctor Registration
@@ -114,11 +114,23 @@ The reading require appropriate human review
 
 ## Manual Testing and Validation
 
-Test Case | Input | Expected Output | Actual Output | Results|
+Test Case            | Input |          Expected Output        |        Actual Output           | Results|
+
+Invalid Patient Menu Choice  |   6   | Enter a number between 1 and 5  | Enter a number between 1 and 5  | Pass   |
+
+Invalid numeric reading  |   2   | Enter a temperature between 25 and 45  | EEnter a temperature between 25 and 45  | Pass   |
+
+Invalid age |   -2   | Please enter a number between 0 and 120  |Please enter a number between 0 and 120 | Pass   |
+
+Invalid Patient ID (from doctor) |   P009   | Patient not found  | Patient not found  | Pass   |
+
+Invalid Doctor Menu Choice  |   0   | Enter a number between 1 and 6  |Enter a number between 1 and 6  | Pass   |
 
 ## Declaration of Authorship
 
+
 ## AI Assistance Disclosure
+
 
 ## Member Contribution Report
 
