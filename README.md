@@ -33,7 +33,34 @@ The persistent gaps in patient monitoring does more than just strain a hospital'
 
 ## Programming Concepts Used
 
+Conditional statements: Use if, elif and else to make decisions, including checking user roles and identyfing patient readings outside configured (vital) limits
+
+Lists: Store the patients vital sign readings during the current program session
+
+Dictionaries: Store the user information and the different details associated with each user
+
+Functions: Separate tasks into reusable sections, such as register_user(), add_reading() and login_user()
+
+Loops: Use while loops for menus and input validation, and for loops to display patient information and readings
+
+Input and Output: Uses input() to collect information and print() to display different menus, results and alerts
+
+Exception Handling: Uses try and accept to handle invalid numeric input
+
+String Handling: Use methods such as .strip(), .lower(), .upper(), and .zfill() to process input and generate IDs
+
+Global Variables: Maintain he next patient and Doctor ID numbers while the program is running
+
+
 ## How to Run the Program
+
+1. Install Python and open the project in your python editor (like pycharm)
+2. Save the Source Code as 'CNS1001_Project2_CareBridge_project.py
+4. Select an option from the Welcome Menu
+5. Register as a Patient or a Doctor
+6. Follow the Prompt to enter their information and test the avialable functions
+
+Python version: 3 (I think)
 
 ## Sample Inputs and Outputs
 
